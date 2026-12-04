@@ -12,7 +12,7 @@ public class Repair
     [EnumDataType(typeof(RepairType))]
     public RepairType Type { get; set; }
 
-    [Range(0, 100_000)]
+    [Range(typeof(decimal), "0", "100000")]
     public decimal Amount { get; set; }
 
     public Guid CustomerId { get; set; }

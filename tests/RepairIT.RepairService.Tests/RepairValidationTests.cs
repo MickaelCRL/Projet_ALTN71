@@ -11,6 +11,9 @@ public class RepairValidationTests
     [InlineData(149.90, true)]
     [InlineData(-1, false)]
     [InlineData(100_001, false)]
+    [InlineData(-0.4, false)]
+    [InlineData(100_000.4, false)]
+    [InlineData(1e20, false)]
     public void Validate_Amount_RejectOutOfRangeValues(decimal amount, bool expectedValid)
     {
         // Arrange
