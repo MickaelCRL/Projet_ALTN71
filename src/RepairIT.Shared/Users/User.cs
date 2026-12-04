@@ -6,7 +6,7 @@ public class User
 {
     public Guid Id { get; init; } = Guid.NewGuid();
 
-    // keycloak arrive en v5, en attendant on met une valeur par defaut
+    // Keycloak comes in V5, default value until then
     public Guid KeycloakUserId { get; set; } = Guid.Empty;
 
     [Required, MaxLength(100)]
