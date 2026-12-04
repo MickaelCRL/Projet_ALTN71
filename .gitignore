@@ -481,11 +481,6 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
-# SQLite databases
-*.db
-*.db-shm
-*.db-wal
-
 # Coverage
 coverage/
 coverage-report/
