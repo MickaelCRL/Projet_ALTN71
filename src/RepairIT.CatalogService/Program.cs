@@ -9,7 +9,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<CatalogContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("CatalogDatabase"))
+    options.UseNpgsql(builder.Configuration.GetConnectionString("CatalogDatabase"))
 );
 
 builder.Services.AddScoped<IComputerService, ComputerService>();

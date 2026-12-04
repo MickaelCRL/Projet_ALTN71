@@ -9,7 +9,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<UserContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("UserDatabase"))
+    options.UseNpgsql(builder.Configuration.GetConnectionString("UserDatabase"))
 );
 
 builder.Services.AddScoped<IUserService, UserService>();
