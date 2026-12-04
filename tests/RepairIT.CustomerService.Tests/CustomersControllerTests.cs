@@ -1,3 +1,4 @@
+using System.Text;
 using AutoFixture.Xunit2;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -160,6 +161,7 @@ public class CustomersControllerTests
         var fileResult = response.ShouldBeOfType<FileContentResult>();
         fileResult.ContentType.ShouldBe("text/csv");
         fileResult.FileDownloadName.ShouldBe("customers.csv");
+        fileResult.FileContents.Take(3).ShouldBe(Encoding.UTF8.GetPreamble());
     }
 
     #endregion

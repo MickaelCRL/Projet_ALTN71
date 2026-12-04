@@ -96,7 +96,12 @@ public class CustomersController(
 
         if (result.IsSuccess)
         {
-            return File(Encoding.UTF8.GetBytes(result.Value), "text/csv", "customers.csv");
+            byte[] content =
+            [
+                .. Encoding.UTF8.GetPreamble(),
+                .. Encoding.UTF8.GetBytes(result.Value),
+            ];
+            return File(content, "text/csv", "customers.csv");
         }
 
         return Problem(statusCode: StatusCodes.Status500InternalServerError);

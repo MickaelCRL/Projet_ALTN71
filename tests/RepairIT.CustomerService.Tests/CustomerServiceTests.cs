@@ -153,5 +153,28 @@ public class CustomerServiceTests
         customers.ShouldAllBe(c => result.Value.Contains(c.Id.ToString()));
     }
 
+    [Fact]
+    public async Task ExportToCsvAsync_SpecialCharacters_EscapeFields()
+    {
+        // Arrange
+        var customer = new Customer
+        {
+            LastName = "=HYPERLINK(\"http://evil\")",
+            FirstName = "Jean;Paul",
+            PhoneNumber = "+33612345678",
+            PostalAddress = "1 rue \"Neuve\"\nParis",
+        };
+        _customerContextMock.Setup(c => c.Customers).ReturnsDbSet([customer]);
+
+        // Act
+        var result = await _customerService.ExportToCsvAsync();
+
+        // Assert
+        result.IsSuccess.ShouldBeTrue();
+        result.Value.ShouldContain(
+            $"{customer.Id};\"'=HYPERLINK(\"\"http://evil\"\")\";\"Jean;Paul\";'+33612345678;\"1 rue \"\"Neuve\"\"\nParis\""
+        );
+    }
+
     #endregion
 }

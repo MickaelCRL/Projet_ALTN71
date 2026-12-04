@@ -56,10 +56,33 @@ public class CustomerService(CustomerContext context) : ICustomerService
         foreach (var customer in customers)
         {
             csv.AppendLine(
-                $"{customer.Id};{customer.LastName};{customer.FirstName};{customer.PhoneNumber};{customer.PostalAddress}"
+                string.Join(
+                    ';',
+                    customer.Id,
+                    ToCsvField(customer.LastName),
+                    ToCsvField(customer.FirstName),
+                    ToCsvField(customer.PhoneNumber),
+                    ToCsvField(customer.PostalAddress)
+                )
             );
         }
 
         return csv.ToString();
+    }
+
+    private static string ToCsvField(string value)
+    {
+        // A leading quote stops Excel from running the cell as a formula
+        if (value.Length > 0 && "=+-@\t\r".Contains(value[0]))
+        {
+            value = "'" + value;
+        }
+
+        if (value.IndexOfAny([';', '"', '\r', '\n']) >= 0)
+        {
+            value = $"\"{value.Replace("\"", "\"\"")}\"";
+        }
+
+        return value;
     }
 }
