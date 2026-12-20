@@ -16,10 +16,9 @@ PostgreSQL, une base par service.
 - **User** : Id, KeycloakUserId, LastName, FirstName, Email, Role
 - **Customer** : Id, LastName, FirstName, PhoneNumber, PostalAddress
 - **Repair** : Id, DropOffDate, ClosingDate, Status, Type, Amount, CustomerId, ComputerId, UserId
+- **Sale** : Id, SaleDate, Amount, CustomerId, UserId, ComputerId
 
 Le sujet demande d'enregistrer et de clôturer une réparation : une réparation est créée `Pending` et passe à `Completed` à la clôture. Les autres statuts du sujet (`Diagnostic`, `InProgress`, `Delivered`, `Cancelled`) sont déjà dans le modèle mais aucun endpoint ne les utilise pour l'instant.
-
-- **Sale** : Id, SaleDate, Amount, CustomerId, UserId, ComputerId
 
 Le chiffre d'affaires par mois, le top des ordinateurs vendus et les statistiques ne sont pas stockés : ils sont calculés à la demande avec des requêtes LINQ (`GroupBy`, `Sum`, `Count`) exécutées par PostgreSQL. L'endpoint `api/sales/dashboard` les regroupe pour le tableau de bord.
 
