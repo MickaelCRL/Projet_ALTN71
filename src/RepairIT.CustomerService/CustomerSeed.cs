@@ -8,6 +8,7 @@ public static class CustomerSeed
         [
             new()
             {
+                Id = Guid.Parse("30000000-0000-0000-0000-000000000001"),
                 LastName = "Petit",
                 FirstName = "Hugo",
                 PhoneNumber = "0612345678",
@@ -15,6 +16,7 @@ public static class CustomerSeed
             },
             new()
             {
+                Id = Guid.Parse("30000000-0000-0000-0000-000000000002"),
                 LastName = "Moreau",
                 FirstName = "Chloé",
                 PhoneNumber = "0698765432",
@@ -22,6 +24,7 @@ public static class CustomerSeed
             },
             new()
             {
+                Id = Guid.Parse("30000000-0000-0000-0000-000000000003"),
                 LastName = "Laurent",
                 FirstName = "Nathan",
                 PhoneNumber = "0755443322",
