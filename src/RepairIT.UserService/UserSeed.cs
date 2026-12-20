@@ -8,6 +8,7 @@ public static class UserSeed
         [
             new()
             {
+                Id = Guid.Parse("20000000-0000-0000-0000-000000000001"),
                 LastName = "Martin",
                 FirstName = "Alice",
                 Email = "alice.martin@repairit.fr",
@@ -15,6 +16,7 @@ public static class UserSeed
             },
             new()
             {
+                Id = Guid.Parse("20000000-0000-0000-0000-000000000002"),
                 LastName = "Bernard",
                 FirstName = "Lucas",
                 Email = "lucas.bernard@repairit.fr",
@@ -22,6 +24,7 @@ public static class UserSeed
             },
             new()
             {
+                Id = Guid.Parse("20000000-0000-0000-0000-000000000003"),
                 LastName = "Dubois",
                 FirstName = "Emma",
                 Email = "emma.dubois@repairit.fr",

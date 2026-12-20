@@ -8,6 +8,7 @@ public static class CatalogSeed
         [
             new()
             {
+                Id = Guid.Parse("10000000-0000-0000-0000-000000000001"),
                 Brand = "Dell",
                 Model = "XPS 13",
                 Type = ComputerType.Laptop,
@@ -19,6 +20,7 @@ public static class CatalogSeed
             },
             new()
             {
+                Id = Guid.Parse("10000000-0000-0000-0000-000000000002"),
                 Brand = "Lenovo",
                 Model = "ThinkPad T14",
                 Type = ComputerType.Laptop,
@@ -30,6 +32,7 @@ public static class CatalogSeed
             },
             new()
             {
+                Id = Guid.Parse("10000000-0000-0000-0000-000000000003"),
                 Brand = "HP",
                 Model = "EliteDesk 800 G9",
                 Type = ComputerType.Desktop,
@@ -41,6 +44,7 @@ public static class CatalogSeed
             },
             new()
             {
+                Id = Guid.Parse("10000000-0000-0000-0000-000000000004"),
                 Brand = "Dell",
                 Model = "PowerEdge T150",
                 Type = ComputerType.Server,
